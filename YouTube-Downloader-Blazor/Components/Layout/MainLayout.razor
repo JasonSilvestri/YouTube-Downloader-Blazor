@@ -1,0 +1,33 @@
+﻿@inherits LayoutComponentBase
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <NavLink class="nav-link" href="about">
+              About
+            </NavLink>
+            <NavLink class="nav-link" target="_blank" href="https://github.com/JasonSilvestri/YouTube-Downloader-Blazor/blob/master/YouTube-Downloader-Blazor/wwwroot/docs/global/solutions/YouTube-Downloader-Blazor/projects/YouTube-Downloader-Blazor/README.md">
+               Docs
+            </NavLink>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+        <div id="blazor-error-ui">
+            <environment include="Staging,Production">
+                An error has occurred. This application may no longer respond until reloaded.
+            </environment>
+            <environment include="Development">
+                An unhandled exception has occurred. See browser dev tools for details.
+            </environment>
+            <a href="" class="reload">Reload</a>
+            <a class="dismiss">🗙</a>
+        </div>
+    </main>
+</div>
+

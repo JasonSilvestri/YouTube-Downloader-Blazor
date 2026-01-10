@@ -1,0 +1,40 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+@using YouTube_Downloader_Blazor.Services
+@using YouTube_Downloader_Blazor.Components
+@using Microsoft.JSInterop
+@inject YouTubeDownloadService DownloadService
+@inject IJSRuntime JS
+
+<PageTitle>YouTube Video Downloader</PageTitle>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <!-- Terms of Service Notice -->
+            <div class="alert shadow-sm mb-4">
+                <h2><img width="48" height="48" src="images/youtube-downloader-logo-light.svg" /> <b>Video Downloader</b> </h2>
+                <b>Video Downloader</b> is a modern, clean Blazor Server application for downloading videos from YouTube. This tool is specifically designed for content creators to download their own videos from their own channels.
+            </div>
+            <!-- Terms of Service Notice -->
+            <div class="alert alert-danger shadow-sm mb-4">
+                <h5 class="alert-heading"><i class="bi bi-info-circle-fill me-2"></i>Terms of Service Notice</h5>
+                <p class="mb-0">
+                    This tool is intended <strong>solely for downloading your own content</strong> from your own YouTube channel.
+                    By using this application, you acknowledge that:
+                </p>
+                <ul class="mb-0 mt-2">
+                    <li>You own the copyright to the videos you are downloading</li>
+                    <li>You will not share this tool or use it to download others' content</li>
+                    <li>Any misuse is your sole responsibility</li>
+                    <li>YouTube's Terms of Service permits creators to download their own content</li>
+                </ul>
+            </div>
+            <NavLink class="nav-link" href="downloader">
+                <button class="btn btn-danger">Start Downloading?</button>
+            </NavLink>
+        </div>
+    </div>
+</div>

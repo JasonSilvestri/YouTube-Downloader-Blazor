@@ -1,0 +1,39 @@
+﻿@page "/counter"
+@rendermode InteractiveServer
+
+
+<PageTitle>Counter YouTube Video Downloader</PageTitle>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <!-- Terms of Service Notice -->
+            <div class="alert shadow-sm mb-4">
+                <h2><img width="48" height="48" src="images/youtube-downloader-logo-light.svg" /> <b>Video Downloader</b> </h2>
+                <b>Video Downloader</b> is a modern, clean Blazor Server application for downloading videos from YouTube. This tool is specifically designed for content creators to download their own videos from their own channels.
+            </div>
+            <!-- Terms of Service Notice -->
+            <div class="alert alert-danger shadow-sm mb-4">
+                <h4 class="alert-heading"><i class="bi bi-info-circle-fill me-2"></i>Counter Test</h4>
+
+                <p><b>Having Troble with Downloader?</b> Try this test... If you do not see the number increase from zero on each click, there could be an issue with your build. Try Weather Forecast Test.</p>
+
+                <p role="status">Current count: @currentCount</p>
+
+                <button class="btn btn-danger" @onclick="IncrementCount">Click me</button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@code {
+    private int currentCount = 0;
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+}
