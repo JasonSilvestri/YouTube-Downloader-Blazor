@@ -1,0 +1,185 @@
+# YouTube Video Downloader - Blazor Server Edition
+
+A modern, clean Blazor Server application for downloading videos from YouTube. This tool is specifically designed for content creators to download their own videos from their own channels.
+
+## ⚠️ Important Legal Notice
+
+**This application is intended SOLELY for downloading your own content from your own YouTube channel.**
+
+By using this application, you acknowledge that:
+- You own the copyright to the videos you are downloading
+- You will not share this tool or use it to download others' content without permission
+- Any misuse is your sole responsibility
+- YouTube's Terms of Service permits creators to download their own content
+
+## 🚀 Features
+
+- **High Quality Downloads**: Automatic FFmpeg integration for best quality video+audio merging
+- **Smart Fallback**: Falls back to standard streams if FFmpeg unavailable
+- **Modern UI**: Clean, responsive Bootstrap 5 interface with gradient background
+- **Real-time Progress**: Visual progress bar during downloads
+- **Multiple Formats**: Download video+audio, video-only, or audio-only streams
+- **Quality Options**: Choose from all available quality levels
+- **File Size Display**: See file sizes before downloading
+- **Windows Compatible**: AAC audio encoding for perfect Windows compatibility
+- **Auto FFmpeg**: Downloads FFmpeg binaries automatically on first use
+- **Blazor Server**: Fast, efficient server-side rendering
+
+## 📋 Prerequisites
+
+- .NET 8.0 SDK or later
+- Windows, macOS, or Linux
+- Modern web browser (Chrome, Edge, Firefox, Safari)
+
+## 🛠️ Project Structure
+
+```
+YouTubeDownloader/
+├── Program.cs                          # Application entry point
+├── YouTubeDownloader.csproj            # Project file with dependencies
+├── Services/
+│   └── YouTubeDownloadService.cs       # Core download logic
+├── Pages/
+│   ├── _Host.cshtml                    # Blazor host page
+│   └── Index.razor                     # Main download page
+├── Shared/
+│   ├── App.razor                       # Root component
+│   └── MainLayout.razor                # App layout
+└── wwwroot/
+    └── css/
+        └── site.css                    # Custom styles
+```
+
+## 📦 Installation & Setup
+
+### Step 1: Create New Blazor Server Project
+
+```bash
+dotnet new blazorserver -n YouTubeDownloader
+cd YouTubeDownloader
+```
+
+### Step 2: Install NuGet Packages
+
+```bash
+dotnet add package YoutubeExplode
+dotnet add package Xabe.FFmpeg
+```
+
+These packages provide:
+- **YoutubeExplode**: YouTube video information and stream downloading
+- **Xabe.FFmpeg**: FFmpeg wrapper for high-quality video+audio merging
+
+### Step 3: Copy Files
+
+Replace/add the following files from this artifact:
+
+1. **YouTubeDownloader.csproj** - Replace existing
+2. **Program.cs** - Replace existing
+3. **Services/YouTubeDownloadService.cs** - Create new folder and file
+4. **Pages/_Host.cshtml** - Replace existing
+5. **Pages/Index.razor** - Replace existing
+6. **Shared/App.razor** - Replace existing
+7. **Shared/MainLayout.razor** - Replace existing
+8. **wwwroot/css/site.css** - Replace existing
+
+### Step 4: Build and Run
+
+```bash
+dotnet build
+dotnet run
+```
+
+The application will start and display the URL (typically https://localhost:5001 or http://localhost:5000).
+
+## 🎯 Usage
+
+1. **Enter YouTube URL**: Paste a YouTube video URL into the input field
+2. **Load Video**: Click "Load Video" to fetch video information
+3. **Choose Format**: Select from three tabs:
+   - **Video + Audio**: Combined streams (easiest option)
+   - **Video Only**: High-quality video without audio
+   - **Audio Only**: Audio streams for music/podcasts
+4. **Select Quality**: Choose your preferred quality/size
+5. **Download**: Click on your chosen option and wait for the download to complete
+
+## 🔧 Technical Details
+
+### Key Technologies
+
+- **Blazor Server**: Microsoft's server-side web framework
+- **YoutubeExplode**: Robust YouTube API library by Tyrrrz
+- **Bootstrap 5**: Modern, responsive UI framework
+- **Bootstrap Icons**: Comprehensive icon library
+
+### How It Works
+
+1. User enters YouTube URL
+2. `YouTubeDownloadService` queries YouTube using YoutubeExplode
+3. Available streams are fetched and displayed
+4. User selects desired stream
+5. File is downloaded to server memory
+6. JavaScript interop triggers browser download
+7. File is saved to user's downloads folder
+
+### Performance Considerations
+
+- Downloads happen in server memory (requires adequate RAM for large files)
+- Progress tracking uses IProgress interface
+- Async/await pattern throughout for responsiveness
+- Blazor SignalR connection maintains real-time UI updates
+
+## 🐛 Troubleshooting
+
+### "Could not load video information"
+- Verify the YouTube URL is correct and accessible
+- Check your internet connection
+- Ensure the video isn't private or age-restricted
+
+### Download Fails
+- Some videos may have restrictions
+- Very large videos might timeout (adjust if needed)
+- Check browser console for JavaScript errors
+
+### Port Already in Use
+```bash
+dotnet run --urls "http://localhost:5001"
+```
+
+## 🔐 Security Notes
+
+- This application runs locally on your machine
+- No data is sent to external servers (except YouTube for video info)
+- Downloads are temporary in server memory
+- All processing happens server-side for security
+
+## 📝 License
+
+This project is for personal use only. Respect copyright laws and YouTube's Terms of Service.
+
+## 🙏 Credits
+
+- **YoutubeExplode** by Tyrrrz - Excellent YouTube API library
+- **Bootstrap** - UI Framework
+- **Microsoft Blazor** - Web framework
+
+## 🚀 Future Enhancements
+
+Potential improvements you could add:
+- Playlist support
+- Download history
+- Custom download location
+- Format conversion (requires FFmpeg)
+- Channel bulk downloads
+- Download queue management
+
+## 📞 Support
+
+For issues or questions about the code, refer to:
+- [YoutubeExplode Documentation](https://github.com/Tyrrrz/YoutubeExplode)
+- [Blazor Documentation](https://docs.microsoft.com/en-us/aspnet/core/blazor/)
+- [Bootstrap Documentation](https://getbootstrap.com/docs/)
+
+---
+
+**Remember: Only use this tool for downloading your own content from your own YouTube channel.**

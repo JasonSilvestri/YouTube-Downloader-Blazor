@@ -1,0 +1,24 @@
+# ==============================================================================
+# PRIVATE AI COLLABORATION & DEVELOPMENT NOTES
+# ==============================================================================
+# Files for private development notes, AI collaboration context, and WIP ideas
+# These files should NOT be committed to the repository
+
+# Private Claude AI collaboration notes
+JSopX.Just.Claude.md
+*.Just.Claude.md
+**/Just.Claude.md
+
+# Private development notes (any naming pattern)
+*.private.md
+*.wip.md
+*PRIVATE*.md
+
+# Local scratch files
+scratch/
+notes/
+.notes/
+
+# Personal TODO files (use TODO.md in repo for shared todos)
+TODO.personal.md
+NOTES.personal.md
